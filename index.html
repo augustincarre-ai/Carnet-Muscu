@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0f11"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Muscu"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Carnet de muscu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c2430;--mu:#667085;--ac:#1d6fe8;--ac2:#e8f0fd;--bd:#e2e6ec;--ok:#1a9a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#eef1f5;--mu:#9aa5b4;--ac:#5b9bff;--ac2:#1f2d45;--bd:#2c3644;--ok:#43c383}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12161c;--card:#1b222b;--tx:#eef1f5;--mu:#9aa5b4;--ac:#5b9bff;--ac2:#1f2d45;--bd:#2c3644;--ok:#43c383}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:20px;margin:6px 0 10px}
+h2{font-size:16px;margin:0 0 6px}
+nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+nav button{flex:1;padding:9px 4px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+.mu{color:var(--mu);font-size:13px}
+button,select,input{font:inherit;color:var(--tx)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px}
+.btn.alt{background:var(--ac2);color:var(--ac)}
+.btn.red{background:transparent;color:#d33;padding:6px}
+select,input{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+.row{display:grid;grid-template-columns:28px 1fr 1fr 1.3fr 28px;gap:6px;align-items:center;margin:5px 0}
+.hd{font-size:12px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{flex:1 1 auto}
+details{margin:6px 0}summary{color:var(--ac);font-size:14px}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:1px 7px;font-size:12px}
+.tip{background:var(--ac2);border-radius:10px;padding:9px;margin-top:8px;font-size:14px}
+.scroll{overflow-x:auto}
+svg{width:100%;height:auto}
+/* ===== Design 2 : sombre, sportif, onglets en bas ===== */
+:root:root:root{color-scheme:dark;--bg:#0e0f11;--card:#17191d;--tx:#f2f4f0;--mu:#8b919a;--ac:#c6ff3d;--ink:#c6ff3d;--on:#0e0f11;--ac2:#222818;--bd:#2a2e34}
+@media (prefers-color-scheme:light){:root:root:root{color-scheme:light;--bg:#f2f1ec;--card:#fff;--tx:#14161a;--mu:#6b7078;--ac:#b8f02a;--ink:#3d6100;--on:#14161a;--ac2:#eef6d6;--bd:#dedcd3}}
+body{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:18px}
+main{padding-bottom:96px}
+h1{font-size:34px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.03em;line-height:1;margin:8px 0 14px}
+h1 span{color:var(--ink)}
+h2{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.card{border-radius:6px;border:1px solid var(--bd);border-left:5px solid var(--ac);padding:14px}
+.mu,.hd{color:var(--mu);font-size:15px}
+.btn{background:var(--ac);color:var(--on);font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:6px;padding:12px 16px}
+.btn.alt{background:var(--ac2);color:var(--ink);border:1px solid var(--bd)}
+.btn.red{background:transparent;color:#ff5d5d;border:0}
+.tag{background:var(--ac2);color:var(--ink);border-radius:4px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+summary{color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tip{background:var(--ac2);border-left:3px solid var(--ac);border-radius:4px;font-size:16px}
+input,select{border-radius:6px;padding:11px 8px;font-size:18px}
+input[type=number]{font-weight:800;font-size:22px;text-align:center}
+.row select{font-size:14px;padding:11px 4px}
+.chips button{font-size:16px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;gap:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--card);border-top:1px solid var(--bd)}
+nav button{border:0;border-radius:0;background:transparent;color:var(--mu);font-family:inherit;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:16px 4px}
+nav button.on{background:transparent;color:var(--ink);box-shadow:inset 0 4px 0 var(--ac);border-color:transparent}
+.chart polyline{stroke:var(--ink)}.chart circle{fill:var(--ink)}
+.row{grid-template-columns:24px 1fr 1fr 1.25fr 30px 24px}
+input[type=checkbox]{width:26px;height:26px;padding:0;accent-color:var(--ac)}
+#tm{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--ac);color:var(--on);border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:24px;z-index:9}
+#tm[hidden]{display:none}
+#tm button{background:var(--on);color:var(--ac);border:0;border-radius:6px;padding:7px 10px;font:inherit;font-size:16px}
+nav button{font-size:13px;letter-spacing:.03em;padding:16px 2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Carnet <span>de muscu</span></h1>
+<nav id="nav"></nav>
+<div id="app"></div>
+<div id="tm" hidden></div>
+</main>
+<script>
+// ---------- Données : exercices adaptés à une salle Basic-Fit ----------
+var EX=[
+{id:"dc",n:"Développé couché (Smith)",g:"Pecs",r:"8-12",t:"Omoplates serrées et bas du dos légèrement cambré. Descends la barre au niveau du bas des pecs, coudes à environ 45° du buste, puis pousse sans décoller les fesses.",e:"Coudes trop écartés (stress pour les épaules), rebond sur la poitrine."},
+{id:"di",n:"Développé incliné haltères",g:"Pecs",r:"8-12",t:"Banc incliné à 30°. Descends lentement (2 à 3 secondes) jusqu’à sentir l’étirement des pecs, puis pousse en rapprochant les haltères en haut.",e:"Banc trop incliné : les épaules prennent le relais des pecs."},
+{id:"cp",n:"Chest press (machine)",g:"Pecs",r:"10-15",t:"Règle le siège pour que les poignées soient à hauteur du milieu des pecs. Pousse sans verrouiller les coudes et contrôle le retour.",e:"Siège trop haut ou trop bas, épaules qui montent vers les oreilles."},
+{id:"pd",n:"Pec deck (écarté machine)",g:"Pecs",r:"12-15",t:"Dos collé au dossier, coudes légèrement fléchis. Rapproche les bras en pensant à « serrer » les pecs, et reste 1 seconde en contraction.",e:"Charge trop lourde : on finit par tirer avec les épaules."},
+{id:"pu",n:"Pompes",g:"Pecs",r:"10-20",t:"Corps gainé comme une planche, mains un peu plus larges que les épaules, poitrine qui descend près du sol.",e:"Bassin qui s’affaisse ou qui monte."},
+{id:"tv",n:"Tirage vertical (poulie haute)",g:"Dos",r:"8-12",t:"Tire la barre vers le haut de la poitrine en menant avec les coudes (vers le sol). Buste légèrement incliné en arrière, sans balancer.",e:"Tirer avec les biceps et se pencher en arrière à chaque répétition."},
+{id:"ra",n:"Rowing assis (poulie basse)",g:"Dos",r:"8-12",t:"Dos droit, poitrine sortie. Tire les poignées vers le nombril, serre les omoplates en fin de mouvement, puis reviens en contrôlant.",e:"Dos qui s’arrondit ou balancement du buste."},
+{id:"rh",n:"Rowing un bras haltère",g:"Dos",r:"8-12",t:"Une main et un genou sur le banc, dos plat. Tire le coude vers la hanche, comme si tu démarrais une tondeuse.",e:"Rotation du buste pour aider à monter la charge."},
+{id:"fa",n:"Face pull (poulie)",g:"Épaules",r:"12-20",t:"Poulie à hauteur du visage, corde tirée vers le front en écartant les mains. Excellent pour la posture et la santé des épaules.",e:"Charge trop lourde et coudes trop bas."},
+{id:"de",n:"Développé épaules (machine ou haltères)",g:"Épaules",r:"8-12",t:"Gaine le ventre et pousse au-dessus de la tête sans cambrer excessivement le bas du dos. Descends jusqu’à hauteur des oreilles.",e:"Dos très cambré, amplitude trop courte."},
+{id:"el",n:"Élévations latérales (haltères)",g:"Épaules",r:"12-20",t:"Légère flexion des coudes, monte les bras jusqu’à l’horizontale en menant avec les coudes. Choisis léger et contrôle la descente.",e:"Élan avec le corps, haltères montés plus haut que les épaules."},
+{id:"ob",n:"Oiseau (reverse pec deck)",g:"Épaules",r:"12-20",t:"Poitrine contre le dossier, ouvre les bras vers l’arrière en gardant les coudes légèrement fléchis.",e:"Haussement des épaules."},
+{id:"cu",n:"Curl haltères",g:"Biceps",r:"8-12",t:"Coudes collés au corps, monte sans balancer et supine (tourne la paume vers le haut) en montant. Descends en 2 à 3 secondes.",e:"Élan du dos, coudes qui partent vers l’avant."},
+{id:"cb",n:"Curl poulie basse",g:"Biceps",r:"10-15",t:"Tension constante grâce à la poulie. Garde les coudes fixes et serre en haut.",e:"Épaules qui avancent."},
+{id:"tr",n:"Extension triceps (poulie haute)",g:"Triceps",r:"10-15",t:"Coudes collés aux côtes, pousse vers le bas jusqu’à l’extension complète, puis remonte jusqu’à 90°.",e:"Coudes qui bougent, buste qui se penche pour aider."},
+{id:"di2",n:"Dips assistés (machine)",g:"Triceps",r:"8-12",t:"Buste droit pour cibler les triceps, descends jusqu’à environ 90° au coude. Attention aux épaules : arrête si gêne.",e:"Descendre trop bas, épaules qui montent."},
+{id:"pl",n:"Gainage planche",g:"Tronc",r:"30-60 s",t:"Avant-bras au sol, corps aligné, ventre et fessiers serrés. Pour la charge : note la durée en secondes dans « répétitions ».",e:"Bassin qui s’affaisse, respiration bloquée."},
+{id:"cr",n:"Crunch à la poulie haute",g:"Tronc",r:"10-15",t:"À genoux, corde derrière la tête. Enroule la colonne en rapprochant les côtes du bassin, sans tirer avec les bras.",e:"Hanches qui font le mouvement à la place des abdos."},
+{id:"rj",n:"Relevé de jambes (chaise romaine)",g:"Tronc",r:"10-15",t:"Dos collé au dossier, monte les genoux en enroulant le bassin vers le haut. Descends lentement.",e:"Balancement et élan."},
+{id:"pa",n:"Pallof press (poulie)",g:"Tronc",r:"10-12 / côté",t:"De profil à la poulie, pousse les mains devant toi et résiste à la rotation. Idéal pour le footballeur (stabilité du tronc).",e:"Se laisser tourner par la poulie."},
+{id:"rt",n:"Rotation russe (disque ou haltère)",g:"Tronc",r:"12-20",t:"Assis, buste incliné, pieds au sol ou levés. Tourne les épaules d’un côté à l’autre en contrôlant.",e:"Faire bouger seulement les bras."},
+{id:"dch",n:"Développé couché (haltères)",g:"Pecs",r:"8-12",t:"Plus d’amplitude qu’à la barre : descends jusqu’à sentir l’étirement des pecs, puis rapproche les haltères en haut sans les cogner.",e:"Haltères qui partent trop loin vers l’extérieur."},
+{id:"di3",n:"Développé incliné (Smith)",g:"Pecs",r:"8-12",t:"Banc à 30°, barre vers le haut des pecs. La trajectoire guidée permet de se concentrer sur la poussée.",e:"Banc trop vertical, qui sollicite surtout les épaules."},
+{id:"ep",n:"Écarté poulie vis-à-vis",g:"Pecs",r:"12-15",t:"Poulies à hauteur d’épaules, pas en avant, bras légèrement fléchis. Ramène les mains l’une vers l’autre en serrant les pecs.",e:"Plier et tendre les coudes (cela devient un développé)."},
+{id:"dp",n:"Pompes mains surélevées / lestées",g:"Pecs",r:"10-20",t:"Mains sur un banc pour faciliter, ou pieds surélevés pour durcir. Garde le corps gainé du début à la fin.",e:"Amplitude trop courte."},
+{id:"tm",n:"Tirage horizontal (machine rowing)",g:"Dos",r:"8-12",t:"Poitrine contre le support, tire les poignées en rapprochant les omoplates, puis reviens lentement.",e:"Épaules qui montent vers les oreilles."},
+{id:"tp",n:"Tirage vertical prise serrée neutre",g:"Dos",r:"8-12",t:"Poignée en V, tire vers le haut de la poitrine en gardant le buste stable. Bon pour l’épaisseur du dos.",e:"Se pencher en arrière pour tricher."},
+{id:"pc",n:"Pull-over poulie haute (bras tendus)",g:"Dos",r:"12-15",t:"Bras presque tendus, descends la barre vers les cuisses en gardant le dos plat et en sentant les grands dorsaux.",e:"Plier les coudes ou cambrer le dos."},
+{id:"rs",n:"Rowing barre penché (Smith)",g:"Dos",r:"8-12",t:"Buste penché à environ 45°, dos plat, tire la barre vers le bas du ventre. Commence léger.",e:"Dos qui s’arrondit."},
+{id:"sh",n:"Shrugs haltères (trapèzes)",g:"Dos",r:"10-15",t:"Hausse les épaules verticalement et marque 1 seconde en haut, sans faire de cercles.",e:"Rouler les épaules et tirer avec les bras."},
+{id:"tb",n:"Tractions assistées",g:"Dos",r:"6-10",t:"Mains en pronation, tire les coudes vers les côtes, menton au-dessus de la barre. Réduis l’assistance quand tu progresses.",e:"Se balancer ou faire des demi-amplitudes."},
+{id:"dm",n:"Développé militaire (Smith)",g:"Épaules",r:"8-12",t:"Assis, dos au dossier, barre descendue vers le menton puis poussée verticalement. Garde les abdos gainés.",e:"Dos creusé, coudes trop en arrière."},
+{id:"ep2",n:"Élévations latérales (poulie basse)",g:"Épaules",r:"12-20",t:"Poulie derrière toi, bras tendu en travers du corps. La tension reste constante, même en bas du mouvement.",e:"Monter la main plus haut que l’épaule."},
+{id:"ef",n:"Élévations frontales (haltères)",g:"Épaules",r:"10-15",t:"Monte les haltères devant toi jusqu’à hauteur des yeux, en alternant ou ensemble.",e:"Balancer le buste."},
+{id:"oh",n:"Oiseau haltères (buste penché)",g:"Épaules",r:"12-20",t:"Buste penché, dos plat, ouvre les bras sur les côtés en menant avec les coudes. Choisis léger.",e:"Charge trop lourde : le dos prend le relais."},
+{id:"cm",n:"Curl marteau (haltères)",g:"Biceps",r:"8-12",t:"Prise neutre (paumes face à face). Travaille aussi le brachial et l’avant-bras, ce qui épaissit le bras.",e:"Coudes qui avancent."},
+{id:"ce",n:"Curl barre EZ",g:"Biceps",r:"8-12",t:"Prise sur les courbes de la barre pour soulager les poignets. Monte sans balancer.",e:"Cambrer pour aider la montée."},
+{id:"cl",n:"Curl pupitre (machine)",g:"Biceps",r:"10-15",t:"Bras bien posés sur le pupitre, descends jusqu’à l’extension presque complète pour étirer le biceps.",e:"Descente trop rapide et rebond en bas."},
+{id:"bf",n:"Barre au front (EZ)",g:"Triceps",r:"8-12",t:"Allongé, descends la barre vers le front en gardant les coudes fixes et serrés, puis étends.",e:"Coudes qui s’écartent."},
+{id:"en",n:"Extension nuque (haltère)",g:"Triceps",r:"10-15",t:"Un haltère à deux mains derrière la tête, coudes serrés. Excellent étirement du long triceps.",e:"Coudes qui s’ouvrent, dos cambré."},
+{id:"kb",n:"Kickback triceps (poulie ou haltère)",g:"Triceps",r:"12-15",t:"Buste penché, coude collé au corps, tends le bras vers l’arrière et serre en fin de mouvement.",e:"Coude qui descend et élan."},
+{id:"db",n:"Dips sur banc",g:"Triceps",r:"10-15",t:"Mains sur le banc, descends à environ 90° au coude. Pieds au sol (facile) ou sur un autre banc (difficile).",e:"Épaules qui passent trop en avant ou descente trop profonde."},
+{id:"gl",n:"Gainage latéral",g:"Tronc",r:"20-45 s",t:"Sur l’avant-bras, corps aligné, bassin haut. Note la durée en secondes dans « répétitions ».",e:"Bassin qui descend."},
+{id:"rb",n:"Relevé de buste (banc incliné)",g:"Tronc",r:"10-15",t:"Enroule la colonne en montant, sans tirer sur la nuque. Tu peux tenir un disque sur la poitrine pour progresser.",e:"Mains qui tirent sur la tête."},
+{id:"bu",n:"Bûcheron (woodchop) à la poulie",g:"Tronc",r:"10-12 / côté",t:"Tire la poulie en diagonale, du haut vers le bas, en tournant le buste et en gardant les bras tendus.",e:"Faire le mouvement avec les bras seulement."},
+{id:"cmc",n:"Crunch (machine abdos)",g:"Tronc",r:"12-15",t:"Expire en enroulant le buste, reviens lentement sans relâcher la tension.",e:"Charge trop lourde qui fait tirer sur les cuisses."},
+{id:"rr",n:"Roue abdominale (ou barre au Smith)",g:"Tronc",r:"8-12",t:"Dos rond léger, bassin vers l’avant, avance seulement tant que tu gardes le ventre serré.",e:"Dos creusé en fin de course."},
+{id:"cpo",n:"Curl poignets (haltères)",g:"Avant-bras",r:"12-20",t:"Avant-bras posés sur un banc, paumes vers le haut, plie le poignet uniquement.",e:"Soulever les avant-bras du banc."},
+{id:"cpi",n:"Curl inversé (barre EZ)",g:"Avant-bras",r:"10-15",t:"Prise en pronation (paumes vers le bas), coudes fixes, poignets droits.",e:"Poignets qui plient en montant."},
+{id:"eh",n:"Écarté haltères (banc)",g:"Pecs",r:"10-15",t:"Bras légèrement fléchis, ouvre en arc de cercle jusqu’à sentir l’étirement, puis referme comme pour enlacer un arbre.",e:"Plier et tendre les coudes comme dans un développé."},
+{id:"epb",n:"Écarté poulie haute (vers le bas)",g:"Pecs",r:"12-15",t:"Poulies hautes, ramène les mains vers le bas du ventre en serrant le bas des pecs.",e:"Se pencher trop en avant."},
+{id:"poh",n:"Pull-over haltère (banc)",g:"Pecs",r:"10-15",t:"Allongé en travers du banc, descends l’haltère derrière la tête bras presque tendus, puis ramène-le au-dessus de la poitrine.",e:"Cambrer fortement le dos."},
+{id:"pdc",n:"Pompes pieds surélevés",g:"Pecs",r:"8-15",t:"Pieds sur un banc : le haut des pecs et les épaules travaillent davantage. Corps gainé.",e:"Bassin qui s’affaisse."},
+{id:"tvu",n:"Tirage vertical un bras (poulie)",g:"Dos",r:"10-12",t:"Tire la poignée vers l’épaule en menant avec le coude. Permet de corriger un côté plus faible.",e:"Tourner le buste pour aider."},
+{id:"tvs",n:"Tirage vertical prise supination",g:"Dos",r:"8-12",t:"Paumes vers toi, mains écartées largeur d’épaules. Sollicite aussi les biceps, ce qui permet de charger plus.",e:"Pencher le buste en arrière."},
+{id:"rpu",n:"Rowing poulie basse un bras",g:"Dos",r:"10-12",t:"Dos plat, tire le coude vers la hanche et serre le dos en fin de mouvement.",e:"Rotation du buste."},
+{id:"rsu",n:"Rowing barre prise supination (Smith)",g:"Dos",r:"8-12",t:"Paumes vers le haut, tire la barre vers le bas du ventre, coudes près du corps.",e:"Dos arrondi."},
+{id:"lb",n:"Extension lombaire (banc)",g:"Dos",r:"10-15",t:"Monte jusqu’à aligner le buste avec les jambes, sans aller plus haut. Renforce le bas du dos, utile pour le foot.",e:"Cambrer en haut du mouvement."},
+{id:"da",n:"Développé Arnold (haltères)",g:"Épaules",r:"8-12",t:"Départ paumes vers toi devant le visage, tourne les poignets en poussant vers le haut. Sollicite les trois faisceaux de l’épaule.",e:"Charge trop lourde et dos cambré."},
+{id:"dha",n:"Développé haltères assis",g:"Épaules",r:"8-12",t:"Dos contre le dossier, pousse les haltères au-dessus de la tête, sans claquer en haut.",e:"Coudes trop en arrière."},
+{id:"ela",n:"Élévations latérales assis (haltères)",g:"Épaules",r:"12-20",t:"Assis, le corps ne peut plus tricher : monte les bras sur les côtés, coudes légèrement fléchis.",e:"Hausser les épaules."},
+{id:"opc",n:"Oiseau poulies croisées",g:"Épaules",r:"12-20",t:"Poulies hautes, croise les bras puis ouvre-les en tirant vers l’arrière, coudes légèrement fléchis.",e:"Tirer avec les biceps."},
+{id:"tmn",n:"Tirage menton (poulie)",g:"Épaules",r:"10-15",t:"Poignée large, monte jusqu’à la poitrine en menant avec les coudes. Reste sous la hauteur des épaules.",e:"Monter trop haut, ce qui stresse l’épaule."},
+{id:"cc",n:"Curl concentré",g:"Biceps",r:"10-15",t:"Assis, coude appuyé sur l’intérieur de la cuisse, monte lentement et serre le biceps en haut.",e:"Balancer le buste."},
+{id:"cai",n:"Curl alterné assis incliné",g:"Biceps",r:"8-12",t:"Banc incliné à 60°, bras en arrière : le biceps est étiré au départ. Monte un bras après l’autre.",e:"Coudes qui avancent."},
+{id:"cph",n:"Curl poulies hautes (double biceps)",g:"Biceps",r:"10-15",t:"Coudes à hauteur des épaules, ramène les mains vers la tête comme pour montrer ses biceps.",e:"Coudes qui descendent."},
+{id:"ca",n:"Curl araignée (banc incliné)",g:"Biceps",r:"10-15",t:"Poitrine contre le banc incliné, bras pendants : la tension est maximale en bas du mouvement.",e:"Descente trop rapide."},
+{id:"eu",n:"Extension triceps poulie un bras",g:"Triceps",r:"10-15",t:"Coude fixe contre le corps, étends le bras vers le bas. Corrige un déséquilibre gauche-droite.",e:"Coude qui s’écarte."},
+{id:"ept",n:"Extension poulie au-dessus de la tête",g:"Triceps",r:"10-15",t:"De dos à la poulie, coudes près de la tête, étends les bras vers l’avant. Excellent étirement du long triceps.",e:"Coudes qui s’ouvrent."},
+{id:"pdi",n:"Pompes diamant",g:"Triceps",r:"8-15",t:"Mains rapprochées sous la poitrine, coudes serrés le long du corps.",e:"Coudes écartés."},
+{id:"dcs",n:"Développé couché prise serrée (Smith)",g:"Triceps",r:"8-12",t:"Mains un peu plus étroites que les épaules, coudes près du corps, pousse en insistant sur les triceps.",e:"Mains trop rapprochées, qui fatiguent les poignets."},
+{id:"ci",n:"Crunch inversé",g:"Tronc",r:"10-15",t:"Allongé, ramène les genoux vers la poitrine en décollant le bassin, sans élan.",e:"Balancer les jambes."},
+{id:"pt",n:"Planche dynamique (touche d’épaule)",g:"Tronc",r:"10-20",t:"En position de pompe, touche une épaule avec la main opposée sans que le bassin ne bouge.",e:"Bassin qui pivote."},
+{id:"sm",n:"Superman (gainage dorsal)",g:"Tronc",r:"10-15",t:"Allongé sur le ventre, lève bras et jambes en même temps, tiens 1 à 2 secondes.",e:"Lever la tête trop haut."},
+{id:"dbg",n:"Dead bug",g:"Tronc",r:"10-12 / côté",t:"Dos plaqué au sol, bras et jambes en l’air. Étends un bras et la jambe opposée sans décoller le bas du dos.",e:"Dos qui se creuse."},
+{id:"co",n:"Crunch obliques (poulie)",g:"Tronc",r:"10-15 / côté",t:"À genoux, plie le buste en diagonale vers un côté. Garde le bassin immobile.",e:"Bouger les hanches."},
+{id:"mc",n:"Mountain climbers",g:"Tronc",r:"20-40 s",t:"Position de pompe, ramène les genoux vers la poitrine en alternant, bassin bas. Note les secondes dans « répétitions ».",e:"Fesses qui montent."},
+{id:"fw",n:"Marche du fermier (haltères)",g:"Avant-bras",r:"30-45 s",t:"Un haltère lourd dans chaque main, marche en gardant le dos droit et les épaules basses. Note les secondes.",e:"Épaules qui montent ou buste penché."},
+{id:"cpd",n:"Curl poignets dos de main",g:"Avant-bras",r:"12-20",t:"Avant-bras posés, paumes vers le bas, relève les poignets. Équilibre le travail de l’avant-bras.",e:"Charge trop lourde."}
+];
+var SK={};"dc:pH di:pI cp:pA pd:pF pu:pU tv:pT ra:pR rh:pR fa:pR de:pV el:pL ob:pF cu:pC cb:pC tr:pE di2:pD pl:pG cr:pK rj:pJ pa:pA rt:pW dch:pH di3:pI ep:pF dp:pU tm:pR tp:pT pc:pT rs:pR sh:pS tb:pT dm:pV ep2:pL ef:pL oh:pF cm:pC ce:pC cl:pC bf:pE en:pE kb:pE db:pD gl:pG rb:pK bu:pW cmc:pK rr:pG cpo:pC cpi:pC eh:pF epb:pF poh:pT pdc:pU tvu:pT tvs:pT rpu:pR rsu:pR lb:pG da:pV dha:pV ela:pL opc:pF tmn:pS cc:pC cai:pC cph:pC ca:pC eu:pE ept:pE pdi:pU dcs:pH ci:pK pt:pG sm:pG dbg:pK co:pW mc:pU fw:pS cpd:pC".split(" ").forEach(function(s){var a=s.split(":");SK[a[0]]=a[1]});
+function P(h,l,d){return {h:h,l:l,d:d}}
+var ST=[[30,14,30,34],[30,34,26,56],[30,34,34,56]];
+var POSES={
+pH:[P([9,37],[[6,44,52,44],[14,40,38,40],[38,40,47,33,49,50],[16,40,16,28,16,16]],[[16,15]]),P([9,37],[[6,44,52,44],[14,40,38,40],[38,40,47,33,49,50],[16,40,22,38,16,32]],[[16,31]])],
+pI:[P(null,[[11,31,31,47],[14,28,34,44],[34,44,46,38,48,52],[14,28,14,17,14,7]],[[14,6]]),P(null,[[11,31,31,47],[14,28,34,44],[34,44,46,38,48,52],[14,28,22,30,15,20]],[[15,19]])],
+pV:[P([28,9],[[30,14,30,34],[30,34,30,44,30,56],[30,14,38,22,33,12]],[[33,11]]),P([28,9],[[30,14,30,34],[30,34,30,44,30,56],[30,14,32,7,31,1]],[[31,1]])],
+pT:[P([26,15],[[26,22,30,46],[30,46,44,44,44,56],[26,22,32,10,36,2]],[[36,1]]),P([26,15],[[26,22,30,46],[30,46,44,44,44,56],[26,22,28,34,36,24]],[[36,24]])],
+pR:[P([20,15],[[20,22,22,44],[22,44,38,40,46,48],[20,24,32,26,44,28]],[[44,28]]),P([20,15],[[20,22,22,44],[22,44,38,40,46,48],[20,24,12,30,24,28]],[[24,28]])],
+pC:[P([30,9],[[30,14,30,34],[30,34,30,44,30,56],[30,14,32,24,34,36]],[[34,37]]),P([30,9],[[30,14,30,34],[30,34,30,44,30,56],[30,14,32,24,40,16]],[[41,15]])],
+pL:[P([30,9],ST.concat([[30,15,25,34],[30,15,35,34]]),[[25,35],[35,35]]),P([30,9],ST.concat([[30,15,50,16],[30,15,10,16]]),[[51,16],[9,16]])],
+pF:[P([30,9],[[30,14,30,40],[30,40,22,50],[30,40,38,50],[30,17,10,18,10,6],[30,17,50,18,50,6]],[[10,5],[50,5]]),P([30,9],[[30,14,30,40],[30,40,22,50],[30,40,38,50],[30,17,22,26,29,10],[30,17,38,26,31,10]],[[29,9],[31,9]])],
+pG:[P([8,33],[[6,48,56,48],[14,37,54,46],[14,37,14,47,26,47]],null)],
+pK:[P([6,42],[[4,46,52,46],[11,44,34,44],[34,44,44,34,46,45]],null),P([10,30],[[4,46,52,46],[14,34,34,44],[34,44,44,34,46,45]],null)],
+pJ:[P([30,9],[[14,2,46,2],[30,14,30,34],[30,34,30,44,30,56],[30,14,26,2],[30,14,34,2]],null),P([30,9],[[14,2,46,2],[30,14,30,34],[30,34,42,33,54,31],[30,14,26,2],[30,14,34,2]],null)],
+pU:[P([10,28],[[4,50,58,50],[14,32,54,48],[14,32,14,50]],null),P([10,40],[[4,50,58,50],[14,44,54,49],[14,44,22,46,14,50]],null)],
+pD:[P([30,6],[[30,12,30,32],[30,32,36,42,30,50],[30,14,31,22,30,30]],[[30,31]]),P([30,14],[[30,20,30,40],[30,40,36,48,30,54],[30,22,22,30,30,30]],[[30,31]])],
+pW:[P([30,9],ST.concat([[30,15,22,6,16,2]]),[[16,2]]),P([30,9],ST.concat([[30,15,36,28,42,38]]),[[42,38]])],
+pA:[P([26,9],[[26,14,26,34],[26,34,26,56],[26,16,32,24,34,20]],[[34,19]]),P([26,9],[[26,14,26,34],[26,34,26,56],[26,16,40,17,54,17]],[[54,17]])],
+pS:[P([30,9],[[20,16,40,16],[30,16,30,36],[20,16,18,38],[40,16,42,38]],[[18,39],[42,39]]),P([30,7],[[20,12,40,12],[30,12,30,36],[20,12,18,36],[40,12,42,36]],[[18,37],[42,37]])]};
+POSES.pE=[POSES.pC[1],POSES.pC[0]];
+var GEN="Plus facile : réduis la charge ou l’amplitude · Plus difficile : descente lente (3 s) ou pause d’1 s en position contractée.";
+var VAR={dc:"Plus facile : chest press machine · Plus difficile : pause de 2 s sur la poitrine.",di:"Plus facile : machine inclinée · Plus difficile : prise neutre des haltères, descente en 4 s.",pu:"Plus facile : mains sur un banc ou sur les genoux · Plus difficile : pieds surélevés ou avec une charge sur le dos.",tv:"Plus facile : prise large · Plus difficile : supination serrée ou tractions assistées.",ra:"Plus facile : machine à appui thoracique · Plus difficile : une main à la fois.",de:"Plus facile : machine guidée · Plus difficile : haltères en position debout.",el:"Plus facile : assis · Plus difficile : à la poulie ou avec pause d’1 s en haut.",cu:"Plus facile : assis, bras sur un appui · Plus difficile : alterné lentement (4 s à la descente).",tr:"Plus facile : barre droite · Plus difficile : une main à la fois, corde ou poignée.",pl:"Plus facile : sur les genoux · Plus difficile : pieds surélevés ou une jambe levée.",cr:"Plus facile : sans charge · Plus difficile : charge plus lourde, avec pause en bas.",rj:"Plus facile : genoux fléchis · Plus difficile : jambes tendues.",tb:"Plus facile : forte assistance · Plus difficile : moins d’assistance, puis tractions lestées.",di2:"Plus facile : forte assistance · Plus difficile : moins d’assistance.",gl:"Plus facile : genou au sol · Plus difficile : pied sur pied, bras levé.",pa:"Plus facile : debout, mains près du buste · Plus difficile : à genoux sur un seul genou."};
+function draw(id){var a=POSES[SK[id]];if(!a)return "";var s='<svg viewBox="0 -2 128 70" style="max-width:290px;display:block" role="img" aria-label="Schéma indicatif">';a.forEach(function(p,i){var o=a.length>1?i*68:34;s+='<g transform="translate('+o+',0)" fill="none" stroke="var(--tx)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+(p.h?'<circle cx="'+p.h[0]+'" cy="'+p.h[1]+'" r="5"/>':'')+p.l.map(function(q){return '<polyline points="'+q.join(" ")+'"/>'}).join("")+(p.d||[]).map(function(d){return '<circle cx="'+d[0]+'" cy="'+d[1]+'" r="3.2" fill="var(--ink)" stroke="none"/>'}).join("")+'</g><text x="'+(o+30)+'" y="67" font-size="6" text-anchor="middle" fill="var(--mu)">'+(a.length>1?(i?"Arrivée":"Départ"):"Position tenue")+'</text>'});if(a.length>1)s+='<path d="M58 30h10m-4-3l4 3-4 3" fill="none" stroke="var(--ink)" stroke-width="2"/>';return s+'</svg><div class="mu">Schéma indicatif : le point vert représente la charge.</div>'}
+function tipBody(x){return '<div class="tip">'+draw(x.id)+x.t+(x.e?'<br><b>À éviter :</b> '+x.e:'')+'<br><b>Variantes :</b> '+(VAR[x.id]||GEN)+'<br><span class="mu">Fourchette conseillée : '+x.r+'</span></div>'}
+var GROUPS=["Pecs","Dos","Épaules","Biceps","Triceps","Tronc","Avant-bras"];
+var PAIRS=[["Pecs","Triceps"],["Dos","Biceps"],["Épaules","Dos"],["Épaules","Triceps"],["Pecs","Épaules"],["Tronc","Avant-bras"]];
+var FKEY="muscu_focus_v1";
+var focus=[];try{focus=JSON.parse(localStorage.getItem(FKEY)||"[]")}catch(e){}
+function gopts(sel){return '<option value="">Muscle…</option>'+GROUPS.map(function(g){return '<option'+(g===sel?' selected':'')+'>'+g+'</option>'}).join("")}
+function prefill(){var n=focus.length>1?3:4;focus.forEach(function(g){var c=0;EX.forEach(function(x){if(x.g===g&&c<n&&!draft.exos.some(function(e){return e.id===x.id})){c++;draft.exos.push({id:x.id,sets:[]});var k=draft.exos.length-1;for(var s=0;s<3;s++)draft.exos[k].sets.push(newSet(k))}})});saveDraft()}
+var LABEL=["","Très facile","Facile","Correct","Dur","Limite"];
+function byId(id){for(var i=0;i<EX.length;i++)if(EX[i].id===id)return EX[i];return null}
+// ---------- Stockage ----------
+var KEY="muscu_v1",DKEY="muscu_draft_v1";
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var sessions=load(KEY,[]);
+var draft=load(DKEY,{name:"",exos:[]});
+var tab="seance",progEx="";
+var PK='muscu_plan_v1',plan=load(PK,['','','','','','','']),body=load('muscu_body',[]),rest=load('muscu_rest',90),bmSel='poids',TT=null,tleft=0;
+var JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],PLAN0=['Pecs + Triceps','Entraînement foot','Épaules + Dos','Entraînement foot','Dos + Biceps','Match foot','Repos'];
+var BM=[['poids','Poids (kg)'],['bras','Bras (cm)'],['poitrine','Poitrine (cm)'],['epaules','Épaules (cm)'],['taille','Tour de taille (cm)']];
+function dayIdx(){return (new Date().getDay()+6)%7}
+function isM(p){return !!p&&['Repos','Entraînement foot','Match foot'].indexOf(p)<0}
+function pad(n){return String(n).padStart(2,'0')}
+function mon(){var d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dayIdx());return m.getFullYear()+'-'+pad(m.getMonth()+1)+'-'+pad(m.getDate())}
+function sugg(id,l){var x=byId(id),rg=x.r.split('-'),lo=parseInt(rg[0],10)||8,top=parseInt(rg[1],10)||lo,s=l.sets,all=s.every(function(t){return t.r>=top}),av=s.reduce(function(a,t){return a+t.f},0)/s.length;return all&&av<=4?{r:lo,c:s[0].c+2.5}:{r:Math.min(top,s[0].r+1),c:s[0].c}}
+function startTimer(){clearInterval(TT);tleft=rest;tick();TT=setInterval(function(){tleft--;tick();if(tleft<=0){clearInterval(TT);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}},1000)}
+function tick(){var el=document.getElementById('tm');el.hidden=false;el.innerHTML=tleft>0?'<span>⏱ '+Math.floor(tleft/60)+':'+pad(tleft%60)+'</span><span><button data-rest=-15>−15</button> <button data-rest=15>+15</button> <button data-skip=1>Passer</button></span>':'<span>✅ C’est reparti !</span><button data-skip=1>OK</button>'}
+function planToday(){var p=plan[dayIdx()];return bkWarn()+(isM(p)?'<div class=tip>📅 Prévu aujourd’hui : <b>'+p+'</b> <button class=btn data-plango=1>Lancer</button></div>':(p?'<div class=mu>📅 Aujourd’hui : '+p+'</div>':''))}
+function line(p){if(p.length<2)return '<div class=mu>Il faut au moins 2 mesures pour tracer la courbe.</div>';var W=320,H=150,vs=p.map(function(q){return q.v}),lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);if(hi===lo){hi+=1;lo-=1}var xy=p.map(function(q,i){return [20+i*(W-40)/(p.length-1),H-20-(q.v-lo)/(hi-lo)*(H-40)]});return '<svg class=chart viewBox="0 0 '+W+' '+H+'"><polyline fill=none stroke-width=3 points="'+xy.map(function(a){return a.join(',')}).join(' ')+'"/>'+xy.map(function(a){return '<circle cx='+a[0]+' cy='+a[1]+' r=4 />'}).join('')+'<text x=4 y=14 font-size=10 fill="var(--mu)">'+hi.toFixed(1)+'</text><text x=4 y='+(H-6)+' font-size=10 fill="var(--mu)">'+lo.toFixed(1)+'</text></svg>'}
+function vBilan(){var m=mon(),cnt={};GROUPS.forEach(function(g){cnt[g]=0});sessions.forEach(function(s){if(s.date>=m)s.exos.forEach(function(e){var x=byId(e.id);if(x)cnt[x.g]+=e.sets.length})});
+var h='<div class=card><h2>Séries cette semaine</h2><div class=mu>Objectif hypertrophie : 10 à 20 séries par muscle (trait blanc = 10).</div>'+GROUPS.map(function(g){var n=cnt[g],c=n<10?'var(--mu)':n<=20?'var(--ink)':'#ff5d5d';return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between"><span>'+g+'</span><b style="color:'+c+'">'+n+'</b></div><div style="background:var(--bd);height:8px;border-radius:4px;position:relative"><div style="width:'+Math.min(100,n*5)+'%;height:8px;border-radius:4px;background:'+c+'"></div><div style="position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--tx)"></div></div></div>'}).join('')+'</div>';
+var rc=[];sessions.slice().reverse().forEach(function(s){(s.rec||[]).forEach(function(i){rc.push(fr(s.date)+' · '+byId(i).n)})});
+h+='<div class=card><h2>🏆 Records battus</h2>'+(rc.length?rc.slice(0,6).map(function(r){return '<div>'+r+'</div>'}).join(''):'<div class=mu>Bats ton meilleur 1RM estimé sur un exercice pour le voir apparaître ici.</div>')+'</div>';
+h+='<div class=card><h2>Poids et mensurations</h2>'+BM.map(function(b){return '<div style="display:grid;grid-template-columns:1fr 110px;gap:8px;margin:5px 0;align-items:center"><span>'+b[1]+'</span><input id=b_'+b[0]+' type=number inputmode=decimal step=0.1></div>'}).join('')+'<button class=btn data-bsave=1>Enregistrer la mesure</button></div>';
+var p2=body.filter(function(b){return b[bmSel]>0}).map(function(b){return {d:b.date,v:b[bmSel]}});
+h+='<div class=card><select id=bm>'+BM.map(function(b){return '<option value='+b[0]+(b[0]===bmSel?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</select><div style="margin-top:8px">'+line(p2)+'</div>'+body.slice().reverse().slice(0,5).map(function(b,k){return '<div class=mu>'+fr(b.date)+' · '+BM.filter(function(q){return b[q[0]]}).map(function(q){return q[1].split(' ')[0]+' '+b[q[0]]}).join(' · ')+' <button class="btn red" data-bdel='+(body.length-1-k)+'>✕</button></div>'}).join('')+'</div>';
+var lb=load('muscu_lastbk','');h+='<div class=card><h2>💾 Sauvegarde de mes données</h2><div class=mu>Dernière sauvegarde : '+(lb?fr(lb):'jamais')+'. Ton historique est enregistré sur cet appareil uniquement : sauvegarde-le de temps en temps, surtout avant de changer de téléphone.</div><div class=chips><button class=btn data-exp=1>Télécharger le fichier</button><button class="btn alt" data-cp=1>Copier le texte</button></div><div class=mu style="margin-top:8px">Pour restaurer : choisis le fichier, ou colle le texte ci-dessous.</div><input id=imp type=file accept=".json,application/json"><textarea id=impt rows=3 placeholder="Ou colle ici le texte de sauvegarde" style="width:100%;margin-top:6px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:8px;font:inherit;font-size:14px"></textarea><button class="btn alt" data-imp=1 style="margin-top:6px">Restaurer depuis le texte</button></div>';
+return h}
+var BKS=[KEY,PK,'muscu_body','muscu_rest','muscu_focus_v1'];
+function bk(){var o={app:'carnet-muscu',v:1,date:today(),data:{}};BKS.forEach(function(k){o.data[k]=load(k,null)});return JSON.stringify(o)}
+function doImport(txt){try{var o=JSON.parse(txt);if(o.app!=='carnet-muscu'||!o.data||!Array.isArray(o.data[KEY]))throw 0;if(!confirm('Remplacer toutes les données actuelles par la sauvegarde du '+fr(o.date)+' ('+o.data[KEY].length+' séances) ?'))return;BKS.forEach(function(k){if(o.data[k]!=null)save(k,o.data[k])});location.reload()}catch(e){alert('Fichier ou texte non reconnu.')}}
+function bkWarn(){var l=load('muscu_lastbk','');if(sessions.length<3)return '';var days=l?(Date.now()-new Date(l).getTime())/864e5:99;return days>14?'<div class=tip>💾 Pense à sauvegarder tes données (onglet Bilan, en bas) : dernière sauvegarde '+(l?fr(l):'jamais')+'.</div>':''}
+function vPlan(){var o=['','Repos','Entraînement foot','Match foot'].concat(PAIRS.map(function(p){return p.join(' + ')})).concat(GROUPS);
+var h='<div class=card><h2>Ma semaine</h2><div class=mu>Choisis pour chaque jour : repos, foot ou muscles.</div>'+JOURS.map(function(j,i){return '<div style="display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:7px 0'+(i===dayIdx()?';color:var(--ink);font-weight:800':'')+'"><span>'+j+'</span><select data-pd='+i+'>'+o.map(function(v){return '<option'+(plan[i]===v?' selected':'')+' value="'+v+'">'+(v||'—')+'</option>'}).join('')+'</select></div>'}).join('')+'<button class="btn alt" data-pgen=1>Proposer une semaine type</button></div>';
+var w=[],nm=0;plan.forEach(function(p,i){if(!isM(p))return;nm++;var nx=plan[(i+1)%7];if(nx==='Match foot')w.push(JOURS[i]+' : veille de match, fais une séance courte (express) et garde de la marge sur les séries.');if(isM(nx)){var a=p.split(' + '),b=nx.split(' + '),c=a.filter(function(g){return b.indexOf(g)>=0});if(c.length)w.push(c[0]+' travaillé '+JOURS[i].toLowerCase()+' puis '+JOURS[(i+1)%7].toLowerCase()+' : laisse environ 48 h entre deux séances du même muscle.')}});
+if(nm>4)w.push('Plus de 4 jours de muscu : surveille ta récupération.');if(plan.some(function(p){return p})&&plan.indexOf('Repos')<0)w.push('Prévois au moins un jour de repos complet.');
+return h+'<div class=card><h2>Conseils sur ta semaine</h2>'+(plan.some(function(p){return p})?(w.length?w.map(function(x){return '<div class=tip style="margin:6px 0">⚠ '+x+'</div>'}).join(''):'<div>✅ Ta semaine paraît équilibrée.</div>'):'<div class=mu>Remplis ta semaine pour recevoir des conseils.</div>')+'</div>'}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fr(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function e1rm(r,c){return r<=0||c<=0?0:c*(1+r/30)}
+// ---------- Navigation ----------
+var TABS=[["seance","Séance"],["histo","Histo."],["prog","Progrès"],["bilan","Bilan"],["plan","Planning"],["conseils","Conseils"]];
+function nav(){document.getElementById("nav").innerHTML=TABS.map(function(t){return '<button class="'+(tab===t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")}
+function render(){nav();var a=document.getElementById("app");a.innerHTML=({seance:vSeance,histo:vHisto,prog:vProg,bilan:vBilan,plan:vPlan,conseils:vConseils})[tab]()}
+// ---------- Dernière performance ----------
+function last(id){for(var i=sessions.length-1;i>=0;i--){var s=sessions[i];for(var j=0;j<s.exos.length;j++)if(s.exos[j].id===id&&s.exos[j].sets.length)return {d:s.date,sets:s.exos[j].sets}}return null}
+function lastTxt(id){var l=last(id);if(!l)return "Première fois : commence léger pour trouver ta charge.";var m=l.sets.reduce(function(a,b){return b.c>a?b.c:a},0);return "Dernière fois ("+fr(l.d)+") : "+l.sets.length+" séries, charge max "+m+" kg."}
+// ---------- Vue Séance ----------
+function vSeance(){
+var h='<div class="card"><h2>Ma séance du '+fr(today())+'</h2>'+planToday()+'<div class="mu">Choisis les muscles du jour (1 ou 2) : des exercices te sont proposés, tu peux ensuite en retirer ou en ajouter.</div><div class="chips">'+PAIRS.map(function(p,i){return '<button class="btn alt" data-pair="'+i+'">'+p.join(" + ")+' · ~40 min</button>'}).join("")+'</div><div class="mu">Séance express, un seul muscle (environ 30 min) :</div><div class="chips">'+GROUPS.map(function(g){return '<button class="btn alt" data-solo="'+g+'">'+g+'</button>'}).join("")+'</div><div class="mu">Ou compose ta propre combinaison :</div><div style="display:flex;gap:6px;margin:6px 0"><select id="g1">'+gopts(focus[0])+'</select><select id="g2">'+gopts(focus[1])+'</select></div><div class="chips"><button class="btn" data-go="1">Proposer des exercices</button><button class="btn alt" data-all="1">Tous les muscles</button></div>';
+var gs={};EX.forEach(function(x){if(focus.length&&focus.indexOf(x.g)<0)return;(gs[x.g]=gs[x.g]||[]).push(x)});
+h+='<select id="add"><option value="">+ Ajouter un exercice…</option>'+Object.keys(gs).map(function(g){return '<optgroup label="'+g+'">'+gs[g].map(function(x){return '<option value="'+x.id+'">'+x.n+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>';
+draft.exos.forEach(function(d,i){var x=byId(d.id);
+h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><h2>'+x.n+'</h2><span class="tag">'+x.g+'</span> <span class="mu">objectif : '+x.r+' rép.</span></div><button class="btn red" data-rmex="'+i+'">Retirer</button></div><div class="mu" style="margin:6px 0">'+lastTxt(d.id)+'</div>';
+h+='<div class="row hd"><span>#</span><span>Rép.</span><span>Charge kg</span><span>Ressenti</span><span>✓</span><span></span></div>';
+d.sets.forEach(function(s,j){h+='<div class="row"><span class="mu">'+(j+1)+'</span><input type="number" inputmode="numeric" min="0" value="'+s.r+'" data-i="'+i+'" data-j="'+j+'" data-k="r"><input type="number" inputmode="decimal" min="0" step="0.5" value="'+s.c+'" data-i="'+i+'" data-j="'+j+'" data-k="c"><select data-i="'+i+'" data-j="'+j+'" data-k="f">'+[1,2,3,4,5].map(function(f){return '<option value="'+f+'"'+(s.f==f?" selected":"")+'>'+f+' · '+LABEL[f]+'</option>'}).join("")+'</select><input type="checkbox" data-k="ok" data-i="'+i+'" data-j="'+j+'"'+(s.ok?' checked':'')+'><button class="btn red" data-rmset="'+i+'-'+j+'">✕</button></div>'});
+h+='<button class="btn alt" data-addset="'+i+'">+ Ajouter une série</button><details><summary>Conseil technique et schéma</summary>'+tipBody(x)+'</details></div>'});
+if(draft.exos.length){var ns=0;draft.exos.forEach(function(e){ns+=e.sets.length});h+='<div class="card"><b>⏱ Durée estimée : environ '+(5+Math.round(ns*(rest+45)/60))+' min</b><div class="mu">'+ns+' séries · 5 min d’échauffement · repos entre les séries :</div><select id="rest">'+[60,90,120,180].map(function(v){return '<option value="'+v+'"'+(v===rest?' selected':'')+'>'+v+' s</option>'}).join('')+'</select></div>'}
+if(draft.exos.length)h+='<button class="btn" style="width:100%" data-save="1">✅ Enregistrer la séance</button>';
+return h}
+// ---------- Vue Historique ----------
+function vHisto(){
+if(!sessions.length)return '<div class="card">Aucune séance enregistrée pour le moment.</div>';
+var h='<div class="mu">'+sessions.length+' séance(s) enregistrée(s).</div>';
+sessions.slice().reverse().forEach(function(s,k){var idx=sessions.length-1-k;var vol=0;
+h+='<div class="card"><div style="display:flex;justify-content:space-between"><b>'+fr(s.date)+'</b><button class="btn red" data-rmses="'+idx+'">Supprimer</button></div>'+(s.rec&&s.rec.length?'<div class="tip">🏆 Record battu : '+s.rec.map(function(i){return byId(i).n}).join(', ')+'</div>':'');
+s.exos.forEach(function(e){var x=byId(e.id);if(!x)return;e.sets.forEach(function(t){vol+=t.r*t.c});
+h+='<div style="margin-top:6px"><b>'+x.n+'</b><div class="mu">'+e.sets.map(function(t){return t.r+"×"+t.c+" kg (ress. "+t.f+")"}).join(" · ")+'</div></div>'});
+h+='<div class="mu" style="margin-top:6px">Volume total : '+Math.round(vol)+' kg</div></div>'});
+return h}
+// ---------- Vue Progrès ----------
+function pts(id){var o=[];sessions.forEach(function(s){s.exos.forEach(function(e){if(e.id===id&&e.sets.length){var b=0,m=0;e.sets.forEach(function(t){var v=e1rm(t.r,t.c);if(v>b)b=v;if(t.c>m)m=t.c});o.push({d:s.date,v:b,m:m})}})});return o}
+function vProg(){
+var used=EX.filter(function(x){return pts(x.id).length});
+if(!used.length)return '<div class="card">Enregistre au moins une séance pour voir ta progression.</div>';
+if(!progEx||!pts(progEx).length)progEx=used[0].id;
+var p=pts(progEx),x=byId(progEx);
+var h='<div class="card"><select id="pex">'+used.map(function(u){return '<option value="'+u.id+'"'+(u.id===progEx?" selected":"")+'>'+u.n+'</option>'}).join("")+'</select>';
+var best=Math.max.apply(null,p.map(function(q){return q.v})),mx=Math.max.apply(null,p.map(function(q){return q.m}));
+h+='<div style="margin:10px 0"><b>Charge max :</b> '+mx+' kg · <b>1RM estimé :</b> '+best.toFixed(1)+' kg</div>';
+if(p.length>1){var W=320,H=150,lo=Math.min.apply(null,p.map(function(q){return q.v})),hi=Math.max.apply(null,p.map(function(q){return q.v}));if(hi===lo){hi+=1;lo-=1}
+var xy=p.map(function(q,i){return [20+i*(W-40)/(p.length-1),H-20-(q.v-lo)/(hi-lo)*(H-40)]});
+h+='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe de progression"><polyline fill="none" stroke="var(--ac)" stroke-width="3" points="'+xy.map(function(a){return a.join(",")}).join(" ")+'"/>'+xy.map(function(a){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4" fill="var(--ac)"/>'}).join("")+'<text x="4" y="14" font-size="10" fill="var(--mu)">'+hi.toFixed(0)+' kg</text><text x="4" y="'+(H-6)+'" font-size="10" fill="var(--mu)">'+lo.toFixed(0)+' kg</text></svg><div class="mu">Évolution du 1RM estimé (formule d’Epley) séance après séance.</div>'}
+else h+='<div class="mu">Il faut au moins 2 séances avec cet exercice pour tracer la courbe.</div>';
+var l=last(progEx),adv="";
+if(l){var top=parseInt(x.r.split("-")[1],10)||12,all=l.sets.every(function(t){return t.r>=top}),av=l.sets.reduce(function(a,t){return a+t.f},0)/l.sets.length;
+adv=all&&av<=4?"Toutes tes séries atteignent le haut de la fourchette : augmente la charge de 2 à 2,5 kg.":(l.sets.some(function(t){return t.r<parseInt(x.r,10)})?"Certaines séries sont sous le bas de la fourchette : garde la même charge, ou baisse-la un peu.":"Garde la même charge et vise +1 répétition par série.")}
+if(adv)h+='<div class="tip"><b>Prochaine séance :</b> '+adv+'</div>';
+h+='</div><div class="card scroll"><b>Détail</b><table style="width:100%;font-size:14px;margin-top:6px"><tr class="hd"><td>Date</td><td>Charge max</td><td>1RM est.</td></tr>'+p.slice().reverse().map(function(q){return '<tr><td>'+fr(q.d)+'</td><td>'+q.m+' kg</td><td>'+q.v.toFixed(1)+' kg</td></tr>'}).join("")+'</table></div>';
+return h}
+// ---------- Vue Conseils ----------
+function vConseils(){
+var h='<div class="card"><h2>Principes pour toi</h2><div style="font-size:14px">• <b>Hypertrophie :</b> 3 à 4 séries de 8 à 12 répétitions, en gardant 1 à 2 répétitions « en réserve ».<br>• <b>Fréquence :</b> 2 à 3 séances par semaine pour le haut du corps et le tronc, bas du corps surtout via le foot.<br>• <b>Progression :</b> quand tu atteins le haut de la fourchette sur toutes les séries, augmente la charge.<br>• <b>Foot :</b> évite une grosse séance de haut du corps juste avant un match important si tu te sens fatigué, et garde un jour de repos.<br>• <b>Récupération :</b> sommeil, hydratation et protéines à chaque repas aident la prise de muscle.</div></div>';
+GROUPS.forEach(function(g){var l=EX.filter(function(x){return x.g===g});if(!l.length)return;h+='<div class="card"><h2>'+g+'</h2>'+l.map(function(x){return '<details><summary>'+x.n+'</summary>'+tipBody(x)+'</details>'}).join("")+'</div>'});
+return h}
+// ---------- Événements ----------
+function saveDraft(){save(DKEY,draft)}
+function newSet(i){var d=draft.exos[i],p=d.sets[d.sets.length-1],l=last(d.id);
+if(p)return {r:p.r,c:p.c,f:p.f};
+if(l){var sg=sugg(d.id,l);return {r:sg.r,c:sg.c,f:3}}
+return {r:10,c:0,f:3}}
+document.addEventListener("click",function(ev){
+var t=ev.target.closest("button");if(!t)return;var d=t.dataset;
+if(d.exp){var s=bk();try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='sauvegarde-muscu-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){}save('muscu_lastbk',today());document.getElementById('impt').value=s;alert('Sauvegarde créée. Si aucun fichier ne s’est téléchargé, le texte est affiché dans la zone en bas : copie-le et garde-le (note, e-mail à toi-même).');return}
+if(d.cp){var s2=bk(),ta=document.getElementById('impt');ta.value=s2;ta.select();save('muscu_lastbk',today());try{navigator.clipboard.writeText(s2).then(function(){alert('Texte copié. Colle-le dans une note ou un e-mail à toi-même.')},function(){alert('Copie bloquée : sélectionne le texte affiché dans la zone et copie-le.')})}catch(e){}return}
+if(d.imp){doImport(document.getElementById('impt').value);return}
+if(d.skip){clearInterval(TT);document.getElementById('tm').hidden=true;return}
+if(d.rest){tleft=Math.max(1,tleft+parseInt(d.rest,10));tick();return}
+if(d.plango){if(draft.exos.length&&!confirm('Remplacer la séance en cours ?'))return;draft.exos=[];focus=plan[dayIdx()].split(' + ');prefill();render();return}
+if(d.pgen){plan=PLAN0.slice();save(PK,plan);render();return}
+if(d.bdel!==undefined){body.splice(d.bdel,1);save('muscu_body',body);render();return}
+if(d.bsave){var e={date:today()},n=0;BM.forEach(function(b){var v=parseFloat((document.getElementById('b_'+b[0]).value||'').replace(',','.'));if(v>0){e[b[0]]=v;n++}});if(!n){alert('Renseigne au moins une mesure.');return}body.push(e);save('muscu_body',body);render();return}
+if(d.tab){tab=d.tab;render();return}
+if(d.pair!==undefined){if(draft.exos.length&&!confirm("Remplacer la séance en cours ?"))return;draft.exos=[];focus=PAIRS[d.pair].slice();try{localStorage.setItem(FKEY,JSON.stringify(focus))}catch(e){}prefill();render();return}
+if(d.solo){if(draft.exos.length&&!confirm("Remplacer la séance en cours ?"))return;draft.exos=[];focus=[d.solo];try{localStorage.setItem(FKEY,JSON.stringify(focus))}catch(e){}prefill();render();return}
+if(d.go){if(!focus.length){alert("Choisis d’abord un ou deux muscles.");return}prefill();render();return}
+if(d.all){focus=[];try{localStorage.setItem(FKEY,"[]")}catch(e){}render();return}
+if(d.rmex!==undefined){draft.exos.splice(d.rmex,1);saveDraft();render();return}
+if(d.addset!==undefined){draft.exos[d.addset].sets.push(newSet(+d.addset));saveDraft();render();return}
+if(d.rmset!==undefined){var a=d.rmset.split("-");draft.exos[a[0]].sets.splice(a[1],1);saveDraft();render();return}
+if(d.save){var anyOk=draft.exos.some(function(e){return e.sets.some(function(s){return s.ok})});var ex=draft.exos.map(function(e){return {id:e.id,sets:e.sets.filter(function(s){return s.r>0&&(!anyOk||s.ok)}).map(function(s){return {r:s.r,c:s.c,f:s.f}})}}).filter(function(e){return e.sets.length});
+if(!ex.length){alert("Ajoute au moins une série avec des répétitions.");return}
+var rec=[];ex.forEach(function(e){var pr=pts(e.id),pb=pr.length?Math.max.apply(null,pr.map(function(q){return q.v})):0,nb=Math.max.apply(null,e.sets.map(function(t){return e1rm(t.r,t.c)}));if(pb>0&&nb>pb+0.01)rec.push(e.id)});sessions.push({date:today(),exos:ex,rec:rec});save(KEY,sessions);clearInterval(TT);document.getElementById('tm').hidden=true;draft={name:"",exos:[]};saveDraft();tab="histo";render();return}
+if(d.rmses!==undefined){if(confirm("Supprimer cette séance ?")){sessions.splice(d.rmses,1);save(KEY,sessions);render()}}
+});
+document.addEventListener("input",function(ev){var t=ev.target,d=t.dataset;
+if(d.k&&d.k!=='ok'){draft.exos[d.i].sets[d.j][d.k]=parseFloat(t.value)||0;saveDraft()}});
+document.addEventListener("change",function(ev){var t=ev.target;
+if(t.id==='imp'&&t.files[0]){var fr0=new FileReader();fr0.onload=function(){doImport(fr0.result)};fr0.readAsText(t.files[0]);return}
+if(t.dataset.k==='ok'){draft.exos[t.dataset.i].sets[t.dataset.j].ok=t.checked;saveDraft();if(t.checked)startTimer();render();return}
+if(t.id==='rest'){rest=+t.value;save('muscu_rest',rest);render();return}
+if(t.id==='bm'){bmSel=t.value;render();return}
+if(t.dataset.pd!==undefined){plan[t.dataset.pd]=t.value;save(PK,plan);render();return}
+if(t.id==="g1"||t.id==="g2"){focus=[document.getElementById("g1").value,document.getElementById("g2").value].filter(Boolean);try{localStorage.setItem(FKEY,JSON.stringify(focus))}catch(e){}render();return}
+if(t.id==="add"&&t.value){var i=draft.exos.push({id:t.value,sets:[]})-1;draft.exos[i].sets.push(newSet(i));saveDraft();render()}
+if(t.id==="pex"){progEx=t.value;render()}
+if(t.dataset.k==="f"){draft.exos[t.dataset.i].sets[t.dataset.j].f=+t.value;saveDraft()}});
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body>
+</html>
